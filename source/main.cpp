@@ -76,13 +76,18 @@ int main() {
 		const double time = glfwGetTime();
 
 		glfwPollEvents();
+
+		graphics::internal::FrameData fd = graphics::internal::prepare();
+		if (fd.command_buffer == VK_NULL_HANDLE) {
+			status = EXIT_FAILURE;
+			break;
+		}
 		ImGui_ImplGlfw_NewFrame();
 
 		ImGui::NewFrame();
 		application::update(time);
 		ImGui::Render();
 
-		graphics::internal::FrameData fd = graphics::internal::prepare();
 		application::render(fd);
 		graphics::internal::submitAndPresent();
 	}
@@ -99,5 +104,5 @@ err_imgui_init:
 err_null_window:
 	glfwTerminate();
 
-	return 0;
+	return status;
 }

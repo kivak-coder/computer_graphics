@@ -110,7 +110,7 @@ bool initializeImGUI() {
 		.stencilLoadOp = VK_ATTACHMENT_LOAD_OP_DONT_CARE,
 		.stencilStoreOp = VK_ATTACHMENT_STORE_OP_DONT_CARE,
 		.initialLayout = VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL,
-		.finalLayout = VK_IMAGE_LAYOUT_PRESENT_SRC_KHR,
+		.finalLayout = VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL,
 	};
 
 	const VkAttachmentReference render_pass_attachment_ref = {
@@ -537,8 +537,7 @@ bool initialize(GLFWwindow* const window) {
 			.stencilLoadOp = VK_ATTACHMENT_LOAD_OP_DONT_CARE,
 			.stencilStoreOp = VK_ATTACHMENT_STORE_OP_DONT_CARE,
 			.initialLayout = VK_IMAGE_LAYOUT_UNDEFINED,
-			.finalLayout = VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL,
-		},
+			.finalLayout = VK_IMAGE_LAYOUT_PRESENT_SRC_KHR,		},
 		{
 			.format = vk_depth_buffer_format,
 			.samples = VK_SAMPLE_COUNT_1_BIT,
